@@ -3,13 +3,9 @@
 #include <time.h>
 #include "dloader.h"
 
-#ifdef _WIN32
 #define MATRIX_LIB ".\\libmatrix.dll"
 #define ARRAY_LIB  ".\\libarray.dll"
-#else
-#define MATRIX_LIB "./libmatrix.so"
-#define ARRAY_LIB  "./libarray.so"
-#endif
+
 
 int main(void)
 {
