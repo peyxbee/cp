@@ -1,0 +1,23 @@
+cd /d C:\lab1\part2
+
+gcc -E program2.c -o program2.i
+gcc -S program2.c -o program2.s
+gcc -c program2.c -o program2.o
+
+gcc -c array_io.c -o array_io.o
+gcc -c array_process.c -o array_process.o
+
+gcc program2.o array_io.o array_process.o -o program2.exe
+program2.exe
+
+gcc -c program3.c -o program3.o
+gcc program3.o array_io.o array_process.o -o program3.exe
+program3.exe
+
+ar rcs libarray.a array_io.o array_process.o
+
+gcc program2.o -L. -larray -o program2.exe
+program2.exe
+
+gcc program3.o -L. -larray -o program3.exe
+program3.exe

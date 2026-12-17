@@ -1,0 +1,14 @@
+cd /d C:\lab
+gcc --version
+gcc -E -o program1.i program1.c
+gcc -S -o program1.s program1.c
+gcc -c -o program1.o program1.c
+gcc -o program1.exe program1.o
+program1.exe
+gcc -S -o program1_O0.s program1.c
+gcc -S -O1 -o program1_O1.s program1.c
+gcc -S -O2 -o program1_O2.s program1.c
+gcc -S -O3 -o program1_O3.s program1.c
+dir
+
+gcc -O0 program1.c -o program1_O0.exe
