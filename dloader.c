@@ -1,11 +1,6 @@
 #include <stdio.h>
-#include "dloader.h"
-
-#ifdef _WIN32
-#include <windows.h>
-#else
 #include <dlfcn.h>
-#endif
+#include "dloader.h"
 
 typedef int (*run_fn)(int *);
 
@@ -15,36 +10,9 @@ int dloader_run(const char *lib_name,
 {
     run_fn run;
     int status;
-
-#ifdef _WIN32
-
-    HMODULE lib = LoadLibraryA(lib_name);
-
-    if (lib == NULL)
-    {
-        printf("Cannot load %s (error %lu).\n",
-               lib_name,
-               (unsigned long)GetLastError());
-
-        return -1;
-    }
-
-    run = (run_fn)(void *)GetProcAddress(lib, entry_name);
-
-    if (run == NULL)
-    {
-        printf("Cannot find function %s.\n", entry_name);
-        FreeLibrary(lib);
-        return -1;
-    }
-
-    status = run(result);
-    FreeLibrary(lib);
-
-#else
+    const char *error;
 
     void *lib = dlopen(lib_name, RTLD_LAZY);
-    const char *error;
 
     if (lib == NULL)
     {
@@ -53,6 +21,7 @@ int dloader_run(const char *lib_name,
     }
 
     dlerror();
+
     run = (run_fn)dlsym(lib, entry_name);
     error = dlerror();
 
@@ -65,8 +34,6 @@ int dloader_run(const char *lib_name,
 
     status = run(result);
     dlclose(lib);
-
-#endif
 
     return status;
 }
